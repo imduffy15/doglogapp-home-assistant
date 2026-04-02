@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Charles Proxy captures (contain auth tokens)
+*.chlsj
+
+# APK files
+*.apk
+
+# Development artifacts
+docs/superpowers/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+
+# Test / build cache
+.pytest_cache/

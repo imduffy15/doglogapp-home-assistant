@@ -1,0 +1,41 @@
+log_event:
+  name: Log Event
+  description: Log a pet event to DogLog.
+  fields:
+    event_type:
+      name: Event Type
+      description: >
+        Type of event. Use a name: food, treat, walk, pee, poop, water,
+        medicine, grooming, training, teeth_brushing, sleep, vaccine,
+        blood_glucose, weight, temperature, event.
+      required: true
+      example: pee
+      selector:
+        select:
+          options:
+            - food
+            - treat
+            - walk
+            - pee
+            - poop
+            - water
+            - medicine
+            - grooming
+            - training
+          custom_value: true
+    device_id:
+      name: Pet
+      description: >
+        The dog's Home Assistant device. Defaults to the only dog when the
+        pack contains one.
+      required: false
+      selector:
+        device:
+          integration: doglogapp
+    notes:
+      name: Notes
+      description: Optional notes about the event.
+      required: false
+      example: "Auto-logged via back door sensor"
+      selector:
+        text:

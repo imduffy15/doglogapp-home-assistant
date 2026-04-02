@@ -1,0 +1,14 @@
+[project]
+name = "doglogapp-ha"
+version = "1.0.0"
+
+[project.optional-dependencies]
+test = [
+    "pytest-homeassistant-custom-component",
+    "pytest-asyncio",
+    "aioresponses",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

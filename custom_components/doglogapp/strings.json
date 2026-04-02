@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect DogLog",
+        "description": "Paste your Firebase refresh token below. See the README for instructions on obtaining it via Charles Proxy.",
+        "data": {
+          "firebase_refresh_token": "Firebase Refresh Token"
+        }
+      },
+      "pick_pack": {
+        "title": "Select Pack",
+        "description": "Your DogLog account has multiple packs. Select which one to connect.",
+        "data": {
+          "pack_id": "Pack"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate DogLog",
+        "description": "Your DogLog token has expired or been revoked. Obtain a new one via Charles Proxy and paste it below.",
+        "data": {
+          "firebase_refresh_token": "Firebase Refresh Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Invalid or expired token. Obtain a new one via Charles Proxy and try again."
+    },
+    "abort": {
+      "no_packs": "No packs found on your DogLog account.",
+      "already_configured": "This DogLog pack is already configured.",
+      "single_instance_allowed": "Only one DogLog integration can be configured at a time.",
+      "reauth_successful": "Re-authentication successful."
+    }
+  }
+}
