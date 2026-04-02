@@ -20,7 +20,7 @@ from .coordinator import DogLogCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "button"]
 
 LOG_EVENT_SCHEMA = vol.Schema({
     vol.Required("event_type"): cv.string,
