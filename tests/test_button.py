@@ -27,8 +27,8 @@ class TestDogLogEventButtonProperties:
         assert "pee" in pee_button.unique_id
         assert "button" in pee_button.unique_id
 
-    def test_name_is_human_readable(self, pee_button):
-        assert pee_button.name == "Log Pee"
+    def test_name_includes_pet_and_event(self, pee_button):
+        assert pee_button.name == "Bramble Log Pee"
 
     def test_device_info_links_to_pet_device(self, pee_button):
         info = pee_button.device_info

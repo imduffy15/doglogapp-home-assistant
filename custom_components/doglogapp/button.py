@@ -28,6 +28,8 @@ async def async_setup_entry(
 
 
 class DogLogEventButton(DogLogEntity, ButtonEntity):
+    _attr_has_entity_name = False
+
     def __init__(
         self,
         coordinator: DogLogCoordinator,
@@ -40,8 +42,9 @@ class DogLogEventButton(DogLogEntity, ButtonEntity):
         self._firebase_uid = firebase_uid
         self._event_type = event_type
         event_name = EVENT_TYPE_NAMES.get(event_type, str(event_type))
+        pet_name = coordinator.data[pet_id]["name"]
         self._attr_unique_id = f"{DOMAIN}_{pack_id}_{pet_id}_{event_name}_button"
-        self._attr_name = f"Log {event_name.replace('_', ' ').title()}"
+        self._attr_name = f"{pet_name} Log {event_name.replace('_', ' ').title()}"
 
     async def async_press(self) -> None:
         pet_name = self.coordinator.data[self._pet_id]["name"]
